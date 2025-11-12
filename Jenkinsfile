@@ -1,6 +1,8 @@
 node {
     stage('Clone') {
-        git url: 'https://github.com/giksone/Jenkins-helloword.git', credentialsId: 'github-pat'
+        git branch: 'main',
+            url: 'https://github.com/giksone/Jenkins-helloword.git',
+            credentialsId: 'github-pat'
     }
 
     stage('Build') {
@@ -11,4 +13,3 @@ node {
         sh 'java Main'
     }
 }
-
